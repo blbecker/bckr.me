@@ -1,9 +1,9 @@
 {
   "posts": {
     "site/content/posts/2026/commit-to-main/index.md": {
-      "contentHash": "ed54f307e1874ac76b4809e82541261642c87bcf71a4243682662ecd7a101ca6",
+      "contentHash": "d3ccc8b565786c667fe2099b901ae471c464b391211de5df477267043131ff5f",
       "atUri": "at://did:plc:u6nttbpfrjvdgyzjj6c7fih7/site.standard.document/3mnlmzkmrmc24",
-      "lastPublished": "2026-12-31T16:39:00.448Z",
+      "lastPublished": "2026-12-31T17:54:43.017Z",
       "slug": "2026/commit-to-main"
     },
     "site/content/posts/2025/updates/index.md": {
@@ -13,33 +13,33 @@
       "slug": "2025/updates"
     },
     "site/content/posts/2025/homelab-2.5-ideas/index.md": {
-      "contentHash": "f33652fe73582cbb8dd587bd97d973e6e3f44a6360a2752b660b36ad69f8b633",
+      "contentHash": "15d5796cc37c833d87c7d84fb9fc8e880abadf88d97a4c5943fdad1edcb22cb4",
       "atUri": "at://did:plc:u6nttbpfrjvdgyzjj6c7fih7/site.standard.document/3mnlmzl36kc24",
-      "lastPublished": "2026-12-31T16:39:01.667Z",
+      "lastPublished": "2026-12-31T17:54:43.412Z",
       "slug": "2025/homelab-2.5-ideas"
     },
     "site/content/posts/2023/new-radio-day/index.md": {
-      "contentHash": "f417e1c0bfa502482df9734e096ba22833bec72f4f170be2305b9d2a88768583",
+      "contentHash": "5cf9cb00c360329febd2bc0c3301a23c46d6d065b03ee548daef7635aca4bbea",
       "atUri": "at://did:plc:u6nttbpfrjvdgyzjj6c7fih7/site.standard.document/3mnlmzlb3ys24",
-      "lastPublished": "2026-06-06T03:06:07.333Z",
+      "lastPublished": "2026-12-31T17:54:44.111Z",
       "slug": "2023/new-radio-day"
     },
     "site/content/posts/2023/fresh-paint/index.md": {
-      "contentHash": "616f4e52deaf0efe093126cf333317957a4531987fea9cb7a04e47643b3693af",
+      "contentHash": "7c6285c68e6cac00bb7da0f1aec3ae93ac3493ccc76ee7f74fb9d43fa07571de",
       "atUri": "at://did:plc:u6nttbpfrjvdgyzjj6c7fih7/site.standard.document/3mnlmzlglrs24",
-      "lastPublished": "2026-06-06T03:06:07.602Z",
+      "lastPublished": "2026-12-31T17:54:44.640Z",
       "slug": "2023/fresh-paint"
     },
     "site/content/posts/2020/authenticated-repositories/index.md": {
-      "contentHash": "8216d7da1754e34c4ce584fc7f8d402212a66299ad2fc21deaecdf569ec9780f",
+      "contentHash": "6a81bdafb4c11a54b0612b9cfd58c8d40e6b95ec1c411aae8ca042a9b9c616a4",
       "atUri": "at://did:plc:u6nttbpfrjvdgyzjj6c7fih7/site.standard.document/3mnlmzlm2lk24",
-      "lastPublished": "2026-06-06T03:06:07.901Z",
+      "lastPublished": "2026-12-31T17:54:45.091Z",
       "slug": "2020/authenticated-repositories"
     },
     "site/content/posts/2026/standard.site/index.md": {
-      "contentHash": "be777a7c8bfcada0b3699a08e7f675784682fef0005502972b9307a996ab1dc6",
+      "contentHash": "1b50fb1da081c1b99fd5800b087890fc92e16edf1ce5a80ae9a11188bdb7b783",
       "atUri": "at://did:plc:u6nttbpfrjvdgyzjj6c7fih7/site.standard.document/3mo5bce5o2c24",
-      "lastPublished": "2026-12-31T16:38:59.664Z",
+      "lastPublished": "2026-12-31T17:54:42.286Z",
       "slug": "2026/standard.site",
       "bskyPostRef": {
         "uri": "at://did:plc:u6nttbpfrjvdgyzjj6c7fih7/app.bsky.feed.post/3mo5bcedmi224",
