@@ -1,6 +1,7 @@
 ---
 title: "Implementing standard.site"
 date: 2026-06-06T04:16:36Z
+lastmod: 2026-06-06T04:16:36Z
 tags:
   - blog
 categories:

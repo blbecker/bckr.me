@@ -1,6 +1,7 @@
 ---
 title: "Homelab 2.5 Ideas"
 date: 2025-05-25T20:38:39Z
+lastmod: 2025-05-25T20:38:39Z
 tags:
   - homelab
   - moving

@@ -1,6 +1,7 @@
 ---
 title: "Updates"
 date: 2025-06-10T20:59:50Z
+lastmod: 2025-06-10T20:59:50Z
 tags:
   - meta
   - blog
