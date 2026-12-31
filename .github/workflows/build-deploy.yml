@@ -92,11 +92,16 @@ jobs:
         if: steps.check_changes.outputs.has_changes == 'true'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
+          # A push made with GITHUB_TOKEN does not trigger workflows (loop
+          # prevention), so the state commit above needs an explicit dispatch.
+          # workflow_id must be the workflow FILE name: context.workflow is the
+          # display name ("Build and Deploy"), which the dispatch endpoint
+          # answers with 404.
           script: |
             await github.rest.actions.createWorkflowDispatch({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              workflow_id: context.workflow,
+              workflow_id: 'build-deploy.yml',
               ref: context.ref
             })
 
@@ -104,8 +109,14 @@ jobs:
     runs-on: ubuntu-latest
     name: Build
     needs: [sequoia-publish]
+    # Skip this run's build when sequoia just committed state: the checkout it
+    # built from predates that commit, so deploying it would publish stale
+    # content and then get superseded by the dispatched run a minute later.
+    # `content_changed` never existed as an output (the job exports
+    # has_changes), so this condition used to be a no-op — which is why every
+    # publish ended up deploying twice.
     if: >
-      needs.sequoia-publish.outputs.content_changed != 'true'
+      needs.sequoia-publish.outputs.has_changes != 'true'
     env:
       HUGO_VERSION: "0.163.1"
       HUGO_CACHEDIR: /tmp/hugo_cache
@@ -172,15 +183,64 @@ jobs:
     env:
       WRANGLER_VERSION: "4"
     needs: [build, gitleaks]
-    if: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+    # Every event that built something gets a chance to deploy: pushes and the
+    # nightly schedule (production), pull requests (preview alias), and the
+    # dispatched follow-up run. The ATProto state commit is pushed with
+    # GITHUB_TOKEN, which cannot trigger workflows, so the dispatch is the only
+    # way it reaches Pages.
+    if: ${{ github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: hugo-build
           path: public
 
+      # A Cloudflare Pages deployment is what sends the notification email, so
+      # the point of this gate is to not open one for a build that is identical
+      # to what is already live. The nightly cron is the main beneficiary: it
+      # rebuilds every day, almost always to the same bytes.
+      - name: Hash the build output
+        id: digest
+        run: echo "value=${{ hashFiles('public/**') }}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the digest that is currently live
+        id: live
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .deployed-digest
+          # the key has to be unique per run to be saveable; restore-keys
+          # prefix-matches the newest previous save, and the post-step of this
+          # action writes whatever is in the path at the end of the job
+          key: deployed-digest-${{ github.run_id }}
+          restore-keys: |
+            deployed-digest-
+
+      - name: Did the content change?
+        id: change
+        run: |
+          current='${{ steps.digest.outputs.value }}'
+          previous="$(cat .deployed-digest 2>/dev/null || true)"
+          echo "current:  ${current}"
+          echo "previous: ${previous:-<none>}"
+          if [ "${{ github.event_name }}" = "pull_request" ] || [ "$current" != "$previous" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Nothing to deploy"
+              echo
+              echo "The build is byte-identical to the last production deployment (\`$current\`), so wrangler was skipped and no Cloudflare deployment (or email) was created."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Record the deployed digest
+        if: steps.change.outputs.changed == 'true' && github.event_name != 'pull_request'
+        run: echo '${{ steps.digest.outputs.value }}' > .deployed-digest
+
       - name: Deploy
         id: deploy
+        if: steps.change.outputs.changed == 'true'
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -190,7 +250,7 @@ jobs:
             pages deploy public --project-name=bckr-me --branch ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
 
       - name: Comment PR
-        if: ${{ github.event_name == 'pull_request' }}
+        if: ${{ github.event_name == 'pull_request' && steps.change.outputs.changed == 'true' }}
         uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3
         with:
           comment-tag: deployment
