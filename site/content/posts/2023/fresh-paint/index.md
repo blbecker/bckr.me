@@ -1,7 +1,7 @@
 ---
 title: "Fresh Paint"
 date: 2023-05-04T21:54:43-04:00
-lastmod: 2023-05-05T21:54:43-04:00
+lastmod: 2025-05-09T15:37:01-04:00
 draft: false
 tags:
   - updates

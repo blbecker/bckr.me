@@ -1,7 +1,7 @@
 ---
 title: "Commit to Main"
 date: 2026-01-04T17:04:44Z
-lastmod: 2026-01-04T17:04:44Z
+lastmod: 2026-01-04T18:52:10-04:00
 tags:
   - updates
   - blog
