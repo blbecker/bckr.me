@@ -23,6 +23,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # full history: sequoia compares against committed state and reads
+          # file dates, which a depth-1 clone collapses onto HEAD
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
         name: Install pnpm
@@ -38,6 +42,14 @@ jobs:
       - name: Publish to ATProto
         env:
           DOTENV_PRIVATE_KEY: ${{ secrets.DOTENV_PRIVATE_KEY }}
+          # The PDS, not a secret, and the one value the .env must not own: it
+          # was pointing at bsky.tartarus.us, a hostname the homelab tunnel
+          # stopped routing in Nov 2026, which only surfaced when sequoia had
+          # something to publish (login is skipped when nothing changed).
+          # dotenvx does not override variables that are already set, so this
+          # wins over .env. benjamin.bckr.me's DID doc agrees:
+          # serviceEndpoint = https://pds.tartarus.us.
+          PDS_URL: https://pds.tartarus.us
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             dotenvx run -f .env -- sequoia publish --dry-run
@@ -48,7 +60,9 @@ jobs:
       - name: Check for ATProto Changes
         id: check_changes
         run: |
-          if ! git diff --quiet; then
+          # status --porcelain, not diff --quiet: sequoia can create files
+          # (new posts, state), and diff only reports tracked ones
+          if [ -n "$(git status --porcelain)" ]; then
             echo "Changes detected."
             echo "has_changes=true" >> $GITHUB_OUTPUT
           else
@@ -100,6 +114,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           submodules: recursive
+          # Hugo runs with enableGitInfo: true, so .Lastmod comes from each
+          # file's last commit date. A depth-1 clone only knows about HEAD, so
+          # every file reports HEAD as its last change: every page's lastmod
+          # becomes the commit timestamp, every build rewrites every page, and
+          # Cloudflare Pages re-uploads the whole site even when nothing
+          # changed. Full history makes lastmod per-file and the uploads
+          # incremental.
+          fetch-depth: 0
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3
