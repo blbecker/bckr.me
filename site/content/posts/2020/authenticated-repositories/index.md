@@ -1,7 +1,7 @@
 ---
 title: Authenticated Repositories
 date: 2020-01-27T22:19:28.000Z
-lastmod: 2023-05-04T22:19:28.000Z
+lastmod: 2025-05-09T15:37:01-04:00
 draft: false
 tags:
   - linux
