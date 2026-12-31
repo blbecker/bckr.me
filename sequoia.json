@@ -5,7 +5,7 @@
   "publicDir": "./site/static",
   "outputDir": "./site/public",
   "publicationUri": "at://did:plc:u6nttbpfrjvdgyzjj6c7fih7/site.standard.publication/3mnljdbkemk24",
-  "pdsUrl": "https://bsky.tartarus.us",
+  "pdsUrl": "https://pds.tartarus.us",
   "frontmatter": {
     "description": "summary"
   },
