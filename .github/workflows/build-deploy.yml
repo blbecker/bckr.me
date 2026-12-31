@@ -140,7 +140,7 @@ jobs:
           hugo-version: ${{ env.HUGO_VERSION }}
           extended: true
 
-      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
             ${{ env.HUGO_CACHEDIR }}
@@ -206,7 +206,7 @@ jobs:
       - name: Restore the digest that is currently live
         id: live
         if: ${{ github.event_name != 'pull_request' }}
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: .deployed-digest
           # the key has to be unique per run to be saveable; restore-keys
