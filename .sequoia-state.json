@@ -1,21 +1,21 @@
 {
   "posts": {
     "site/content/posts/2026/commit-to-main/index.md": {
-      "contentHash": "854b7aa1d42b8e7ca97ad95641da0553b060bdb831a25073d77695a6954cd60b",
+      "contentHash": "ed54f307e1874ac76b4809e82541261642c87bcf71a4243682662ecd7a101ca6",
       "atUri": "at://did:plc:u6nttbpfrjvdgyzjj6c7fih7/site.standard.document/3mnlmzkmrmc24",
-      "lastPublished": "2026-06-06T03:06:06.484Z",
+      "lastPublished": "2026-12-31T16:39:00.448Z",
       "slug": "2026/commit-to-main"
     },
     "site/content/posts/2025/updates/index.md": {
-      "contentHash": "2fc3ac7d43fd4173bfbba3b032706f0c99a52031a254466a627b5db472f6ce65",
+      "contentHash": "5d2377d72ed2cc530b8661f7426d30c62fabbda736ea5de83340a89ba5d4fc39",
       "atUri": "at://did:plc:u6nttbpfrjvdgyzjj6c7fih7/site.standard.document/3mnlmzkuves24",
-      "lastPublished": "2026-06-06T03:06:06.776Z",
+      "lastPublished": "2026-12-31T16:39:01.077Z",
       "slug": "2025/updates"
     },
     "site/content/posts/2025/homelab-2.5-ideas/index.md": {
-      "contentHash": "9acafb72760b40fbf59a78a5084e7b6be0ac7f2890d4b536ca0030f7f788bbc7",
+      "contentHash": "f33652fe73582cbb8dd587bd97d973e6e3f44a6360a2752b660b36ad69f8b633",
       "atUri": "at://did:plc:u6nttbpfrjvdgyzjj6c7fih7/site.standard.document/3mnlmzl36kc24",
-      "lastPublished": "2026-06-06T03:06:07.083Z",
+      "lastPublished": "2026-12-31T16:39:01.667Z",
       "slug": "2025/homelab-2.5-ideas"
     },
     "site/content/posts/2023/new-radio-day/index.md": {
@@ -37,9 +37,9 @@
       "slug": "2020/authenticated-repositories"
     },
     "site/content/posts/2026/standard.site/index.md": {
-      "contentHash": "95ba206cce07db5b1920b8160e95b37e22e786a00376b892228728fd26f6666a",
+      "contentHash": "be777a7c8bfcada0b3699a08e7f675784682fef0005502972b9307a996ab1dc6",
       "atUri": "at://did:plc:u6nttbpfrjvdgyzjj6c7fih7/site.standard.document/3mo5bce5o2c24",
-      "lastPublished": "2026-06-13T03:01:52.608Z",
+      "lastPublished": "2026-12-31T16:38:59.664Z",
       "slug": "2026/standard.site",
       "bskyPostRef": {
         "uri": "at://did:plc:u6nttbpfrjvdgyzjj6c7fih7/app.bsky.feed.post/3mo5bcedmi224",
